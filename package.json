@@ -1,7 +1,7 @@
 {
   "name": "hachihi-it-inventory",
   "private": true,
-  "version": "2.1.0",
+  "version": "2.2.0",
   "type": "module",
   "scripts": {
     "dev": "npm run build && node scripts/serve-static.js dist",
@@ -10,7 +10,8 @@
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit",
     "test:inventory": "node scripts/test-inventory.cjs",
-    "test:log": "node scripts/test-log.js"
+    "test:log": "node scripts/test-log.js",
+    "test:ui": "node scripts/test-ui.cjs"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",

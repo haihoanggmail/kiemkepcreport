@@ -1,3 +1,11 @@
+# Cập nhật v2.2
+
+- Trang chính `/` là IT Inventory v2.2; `/legacy.html` là SAM cũ. Deploy bằng `npm run build`, output `dist`.
+- Hai vùng nạp CSV và Excel riêng; nạp nhiều file hoặc thư mục theo loại. File hợp lệ tự lưu, file lỗi hiển thị riêng.
+- Bảng máy tính hiển thị ngay tại Tổng quan và Máy tính; tìm/lọc, xuất tất cả hoặc danh sách lọc. Báo cáo có xem trước tối đa 100 dòng mỗi sheet, Excel xuất toàn bộ.
+- Chế độ sáng/tối ghi nhớ cục bộ. Google Apps Script và biến môi trường v2.1 giữ nguyên.
+- Không có dữ liệu mẫu tự động ở trang chính. Nếu thấy SAM v2026.09 hãy kiểm tra URL và deployment.
+
 # HACHIHI IT Inventory v2.1
 
 Phiên bản cải tiến từ HACHIHI SAM Pro. Trang chính `index.html` chạy JavaScript thuần, SheetJS cục bộ, không cần backend cho dữ liệu kiểm kê, React CDN hoặc API AI. Giao diện SAM trước đây vẫn nằm ở `legacy.html`; đây là công cụ riêng, không đồng bộ dữ liệu/chứng từ với trang chính. Giao diện cũ vẫn dùng CDN như bản gốc.
