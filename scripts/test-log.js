@@ -4,6 +4,7 @@ import vm from 'node:vm';
 import handler,{normalizeEvent} from '../api/log.js';
 const event={id:'event-12345678',visitorId:'visitor-12345678',sessionId:'session-12345678',action:'IMPORT_CONFIRM',detail:{files:2,computers:1,software:77,persisted:true,hostname:'PRIVATE',key:'PRIVATE'},lang:'vi-VN',screen:'1920x1080'};
 assert.deepEqual(JSON.parse(normalizeEvent(event).detail),{files:2,computers:1,software:77,persisted:true});assert.throws(()=>normalizeEvent({...event,action:'not-allowed'}));assert.throws(()=>normalizeEvent({...event,detail:{files:'private'}}));
+assert.deepEqual(JSON.parse(normalizeEvent({...event,action:'IMPORT_START',detail:{files:2,source:'csv'}}).detail),{files:2,source:'csv'});assert.equal(JSON.parse(normalizeEvent({...event,action:'EXPORT',detail:{format:'xlsx',report:'computers-filtered',computers:1,software:77}}).detail).report,'computers-filtered');
 const headers={'host':'inventory.example.com','origin':'https://inventory.example.com','content-type':'application/json','x-vercel-forwarded-for':'203.0.113.10','x-vercel-ip-country':'VN','x-vercel-ip-city':'H%E1%BB%93%20Ch%C3%AD%20Minh','user-agent':'Test Browser'};
 async function call(method,body,extra={}){const res={setHeader(){},status(n){this.code=n;return this;},json(x){this.data=x;return this;}};await handler({method,headers:{...headers,...extra},body},res);return res;}
 delete process.env.GAS_WEB_APP_URL;delete process.env.SECRET_TOKEN;assert.equal((await call('GET')).data.configured,false);assert.equal((await call('POST',{events:[event]})).code,503);
