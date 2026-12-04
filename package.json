@@ -1,15 +1,16 @@
 {
   "name": "hachihi-it-inventory",
   "private": true,
-  "version": "2.0.0",
+  "version": "2.1.0",
   "type": "module",
   "scripts": {
-    "dev": "node scripts/serve-static.js",
+    "dev": "npm run build && node scripts/serve-static.js dist",
     "build": "node scripts/sync-static.js && node scripts/build-static.js",
     "preview": "node scripts/serve-static.js dist",
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit",
-    "test:inventory": "node scripts/test-inventory.cjs"
+    "test:inventory": "node scripts/test-inventory.cjs",
+    "test:log": "node scripts/test-log.js"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",
