@@ -1,6 +1,6 @@
 import {isIP} from 'node:net';
 const tabs=['home','computers','software','license','reports','settings','about'];
-const reports=['computers','computers-filtered','all','hardware','details','software','summary','license','windows','peripherals','security','history','upgrade','catalog','template','sam-merged','sam-executive'];
+const reports=['computers','computers-filtered','all','hardware','details','software','summary','license','windows','peripherals','security','history','upgrade','catalog','template','sam-merged','sam-executive','pdf-overview','pdf-inventory','pdf-asset','pdf-compliance'];
 const actions={PAGE_VIEW:{},TAB_VIEW:{tab:tabs},IMPORT_START:{files:1,source:['csv','excel']},IMPORT_PREVIEW:{ok:1,duplicate:1,error:1},IMPORT_CONFIRM:{files:1,computers:1,software:1,persisted:[true,false]},IMPORT_CANCEL:{},IMPORT_ERROR:{},EXPORT:{format:['xlsx','json','print'],report:reports.concat('backup'),computers:1,software:1},EXPORT_ERROR:{format:['xlsx','json','print'],report:reports.concat('backup')},RESTORE:{computers:1,persisted:[true,false]},CLEAR_DATA:{persisted:[true,false]},CATALOG_IMPORT:{rules:1,persisted:[true,false]},CATALOG_RESET:{persisted:[true,false]},INVOICE_UPDATE:{},FEEDBACK_CLICK:{},TEST:{}};
 const text=(v,n)=>typeof v==='string'?v.replace(/[\x00-\x1f\x7f]/g,'').slice(0,n):'';
 const id=v=>typeof v==='string'&&/^[a-zA-Z0-9_-]{8,80}$/.test(v)?v:'';
